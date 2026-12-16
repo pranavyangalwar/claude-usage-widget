@@ -4,6 +4,8 @@ A tiny always-on-top Windows widget that shows your Claude plan usage: the 5-hou
 
 Windows only. Uses PowerShell and WPF, so nothing needs to be installed.
 
+A small, borderless Windows widget that stays on top of your desktop and shows your Claude plan usage: the 5-hour limit and the weekly limit, each with a percentage, a colour-coded bar (amber at 70%, red at 90%) and the time until it resets. It's written in PowerShell with WPF, so there's nothing to install. It reads a plain `usage.json` file, so you can feed it from any script or scheduled task. It makes no network calls and never touches your credentials.
+
 ## Install
 
 1. Download or clone this repo to any folder.
