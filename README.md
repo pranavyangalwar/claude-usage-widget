@@ -16,6 +16,16 @@ irm https://raw.githubusercontent.com/pranavyangalwar/claude-usage-widget/main/i
 
 The widget shows "no data yet" until a `usage.json` file exists in `%LOCALAPPDATA%\ClaudeUsageWidget` (see *Feeding the data* below).
 
+## Uninstall
+
+Run this one command in PowerShell. It stops the widget, removes it from Startup, and deletes its folder:
+
+```powershell
+irm https://raw.githubusercontent.com/pranavyangalwar/claude-usage-widget/main/uninstall.ps1 | iex
+```
+
+If you also set up the refresh task in Claude, delete "Refresh Claude usage widget" in the Scheduled section of the Claude app.
+
 ## Controls
 
 - Drag anywhere to move it.
