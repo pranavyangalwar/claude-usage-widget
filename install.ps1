@@ -9,6 +9,11 @@ foreach ($f in 'ClaudeUsageWidget.ps1', 'ClaudeUsageWidget.vbs') {
     Invoke-WebRequest -Uri "$base/$f" -OutFile (Join-Path $dir $f) -UseBasicParsing
 }
 
+$usage = Join-Path $dir 'usage.json'
+if (-not (Test-Path $usage)) {
+    Set-Content -Path $usage -Value '{"updated":null,"rate_limits":null}' -Encoding ascii
+}
+
 $startup = [Environment]::GetFolderPath('Startup')
 Remove-Item -Path (Join-Path $startup 'ClaudeUsageWidget.vbs') -ErrorAction SilentlyContinue
 $shell = New-Object -ComObject WScript.Shell
