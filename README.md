@@ -8,10 +8,13 @@ A small, borderless Windows widget that stays on top of your desktop and shows y
 
 ## Install
 
-1. Download or clone this repo to any folder.
-2. Make sure `usage.json` exists next to `ClaudeUsageWidget.ps1` (see *Feeding the data* below).
-3. Double-click `ClaudeUsageWidget.vbs` to start it hidden.
-4. To start it at login, copy `ClaudeUsageWidget.vbs` into `shell:startup` (press Win+R, type `shell:startup`).
+Requires [Git](https://git-scm.com/downloads). Run this one command in PowerShell. It clones (or updates) the repo, adds it to Startup so it runs at every login, and starts the widget:
+
+```powershell
+$d="$HOME\ClaudeUsageWidget"; if (Test-Path $d) { git -C $d pull } else { git clone https://github.com/pranavyangalwar/claude-usage-widget.git $d }; Remove-Item "$([Environment]::GetFolderPath('Startup'))\ClaudeUsageWidget.vbs" -ErrorAction SilentlyContinue; $l=(New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Startup'))\ClaudeUsageWidget.lnk"); $l.TargetPath="wscript.exe"; $l.Arguments="`"$d\ClaudeUsageWidget.vbs`""; $l.Save(); wscript.exe "$d\ClaudeUsageWidget.vbs"
+```
+
+The widget shows "no data yet" until a `usage.json` file exists in that folder (see *Feeding the data* below).
 
 ## Controls
 
