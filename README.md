@@ -16,6 +16,18 @@ irm https://raw.githubusercontent.com/pranavyangalwar/claude-usage-widget/main/i
 
 The widget shows "no data yet" until a `usage.json` file exists in `%LOCALAPPDATA%\ClaudeUsageWidget` (see *Feeding the data* below).
 
+## Reopen after closing
+
+Closing the widget with ✕ hides it until the next login. To open it again, run this in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/pranavyangalwar/claude-usage-widget/main/install.ps1 | iex
+```
+
+It's safe to run again: it updates the files, keeps your `usage.json`, and starts the widget.
+
+Or, without internet, double-click `ClaudeUsageWidget.vbs` in `%LOCALAPPDATA%\ClaudeUsageWidget`.
+
 ## Uninstall
 
 Run this one command in PowerShell. It stops the widget, removes it from Startup, and deletes its folder:
